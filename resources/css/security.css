@@ -1,0 +1,157 @@
+/*
+ * filament-account: Security page.
+ */
+
+/* Check-up meter in the card header */
+.fi-account-checkup-meter {
+    width: 8rem;
+    margin: 0;
+}
+
+.fi-account-checkup-meter > span {
+    height: 0.375rem;
+}
+
+/* Password meter and rules (change password modal) */
+.fi-account-meter-1 > span:nth-child(-n + 1) {
+    background: var(--danger-500);
+}
+
+.fi-account-meter-2 > span:nth-child(-n + 2) {
+    background: var(--warning-500);
+}
+
+.fi-account-meter-3 > span:nth-child(-n + 3) {
+    background: var(--success-500);
+}
+
+.fi-account-meter-4 > span:nth-child(-n + 4) {
+    background: var(--success-600);
+}
+
+.fi-account-rules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: var(--gray-500);
+}
+
+.fi-account-rules > li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.fi-account-rules > li::before {
+    content: '';
+    flex: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 9999px;
+    border: 1.5px solid var(--gray-300);
+}
+
+.fi-account-rules > .fi-account-rule-ok {
+    color: var(--success-700);
+}
+
+.fi-account-rules > .fi-account-rule-ok::before {
+    border-color: var(--success-600);
+    background: var(--success-600) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z' clip-rule='evenodd'/%3E%3C/svg%3E") center / 0.625rem no-repeat;
+}
+
+.fi-account-rules > .fi-account-rule-info::before {
+    border-style: dashed;
+}
+
+.dark .fi-account-rules > .fi-account-rule-ok {
+    color: var(--success-400);
+}
+
+.dark .fi-account-rules > li::before {
+    border-color: var(--gray-600);
+}
+
+/* Trusted devices switch at the end of the two-step card */
+.fi-account-switch-row {
+    flex-wrap: nowrap;
+}
+
+.fi-account-switch-row .fi-account-row-heading {
+    flex: 1;
+    min-width: 0;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+/* Recent activity: a failed sign-in stands out */
+.fi-account-recent-warning {
+    color: var(--warning-700);
+}
+
+.dark .fi-account-recent-warning {
+    color: var(--warning-400);
+}
+
+.fi-account-kv-label > svg {
+    flex: none;
+}
+
+.fi-account-recent .fi-account-kv {
+    align-items: flex-start;
+}
+
+.fi-account-recent .fi-account-kv-value {
+    flex: none;
+    white-space: nowrap;
+    font-weight: 400;
+    color: var(--gray-500);
+}
+
+.dark .fi-account-recent .fi-account-kv-value {
+    color: var(--gray-400);
+}
+
+/* Identity confirmation status */
+.fi-account-status-dot {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: var(--gray-300);
+}
+
+.fi-account-identity-on {
+    color: var(--success-700);
+}
+
+.fi-account-identity-on .fi-account-status-dot {
+    background: var(--success-600);
+}
+
+.dark .fi-account-identity-on {
+    color: var(--success-400);
+}
+
+.fi-account-card[id] {
+    scroll-margin-top: 5.5rem;
+}
+
+/* On a phone the meter goes under the heading, full width. */
+@media (max-width: 40rem) {
+    .fi-section-header:has(.fi-account-checkup-meter) {
+        flex-wrap: wrap;
+    }
+
+    .fi-section-header-after-ctn:has(.fi-account-checkup-meter),
+    .fi-account-card-actions:has(.fi-account-checkup-meter),
+    .fi-account-checkup-meter {
+        flex-basis: 100%;
+        width: 100%;
+    }
+}

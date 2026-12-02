@@ -1,0 +1,248 @@
+/* filament-account: mcp */
+
+.fi-account-mcp-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-950);
+}
+
+.dark .fi-account-mcp-label {
+    color: var(--color-white);
+}
+
+.fi-account-mcp-address {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.fi-account-mcp-url {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.5rem;
+    font-family: var(--mono-font-family, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 0.8125rem;
+    color: var(--gray-950);
+    background: var(--color-white);
+    box-shadow: 0 0 0 1px var(--gray-950-10, color-mix(in oklab, var(--gray-950) 10%, transparent));
+}
+
+.dark .fi-account-mcp-url {
+    color: var(--color-white);
+    background: color-mix(in oklab, var(--color-white) 5%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-white) 20%, transparent);
+}
+
+.fi-account-mcp-link {
+    margin-left: 0.25rem;
+    font-weight: 500;
+    color: var(--primary-600);
+}
+
+.dark .fi-account-mcp-link {
+    color: var(--primary-400);
+}
+
+.fi-account-mcp-link:hover {
+    text-decoration: underline;
+}
+
+/* Assistant cards ------------------------------------------------------ */
+
+.fi-account-mcp-clients {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+@media (max-width: 40rem) {
+    .fi-account-mcp-clients {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.fi-account-mcp-client {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.875rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 1px var(--gray-950-10, color-mix(in oklab, var(--gray-950) 10%, transparent));
+}
+
+.dark .fi-account-mcp-client {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-white) 12%, transparent);
+}
+
+.fi-account-mcp-tile {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-white);
+    background: var(--gray-950);
+}
+
+.dark .fi-account-mcp-tile {
+    color: var(--gray-950);
+    background: var(--gray-100);
+}
+
+.fi-account-mcp-tile-soft {
+    color: var(--gray-950);
+    background: var(--gray-100);
+}
+
+.dark .fi-account-mcp-tile-soft {
+    color: var(--color-white);
+    background: color-mix(in oklab, var(--color-white) 10%, transparent);
+}
+
+.fi-account-mcp-client-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-950);
+}
+
+.dark .fi-account-mcp-client-name {
+    color: var(--color-white);
+}
+
+.fi-account-mcp-client-hint {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+}
+
+.dark .fi-account-mcp-client-hint {
+    color: var(--gray-400);
+}
+
+/* Summary --------------------------------------------------------------- */
+
+.fi-account-mcp-recent {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fi-account-mcp-when {
+    flex: none;
+    font-weight: 400;
+}
+
+.fi-account-mcp-chevron {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Dialogs --------------------------------------------------------------- */
+
+.fi-account-mcp-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.fi-account-mcp-steps {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+    list-style: decimal;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    color: var(--gray-700);
+}
+
+.dark .fi-account-mcp-steps {
+    color: var(--gray-300);
+}
+
+.fi-account-mcp-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 0.5rem;
+    background: var(--gray-100);
+}
+
+.dark .fi-account-mcp-tabs {
+    background: color-mix(in oklab, var(--color-white) 6%, transparent);
+}
+
+.fi-account-mcp-tab {
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--gray-500);
+}
+
+.fi-account-mcp-tab-active {
+    color: var(--gray-950);
+    background: var(--color-white);
+    box-shadow: 0 1px 2px color-mix(in oklab, var(--gray-950) 10%, transparent);
+}
+
+.dark .fi-account-mcp-tab-active {
+    color: var(--color-white);
+    background: color-mix(in oklab, var(--color-white) 12%, transparent);
+}
+
+.fi-account-mcp-code {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+
+.fi-account-mcp-pre {
+    width: 100%;
+    margin: 0;
+    padding: 0.875rem 1rem;
+    overflow-x: auto;
+    border-radius: 0.5rem;
+    font-family: var(--mono-font-family, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    white-space: pre;
+    color: var(--gray-800);
+    background: var(--gray-50);
+    box-shadow: 0 0 0 1px var(--gray-950-10, color-mix(in oklab, var(--gray-950) 10%, transparent));
+}
+
+.dark .fi-account-mcp-pre {
+    color: var(--gray-200);
+    background: color-mix(in oklab, var(--color-white) 4%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-white) 12%, transparent);
+}
+
+.fi-account-mcp-note {
+    display: flex;
+    gap: 0.625rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: var(--gray-600);
+    box-shadow: 0 0 0 1px var(--gray-950-10, color-mix(in oklab, var(--gray-950) 10%, transparent));
+}
+
+.dark .fi-account-mcp-note {
+    color: var(--gray-400);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-white) 12%, transparent);
+}
+
+.fi-account-mcp-note-icon {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--gray-400);
+}

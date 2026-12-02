@@ -1,0 +1,201 @@
+/* filament-account: notifications */
+
+/* The matrix ---------------------------------------------------------------- */
+
+.fi-account-matrix-scroll {
+    overflow-x: auto;
+}
+
+.fi-account-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.fi-account-matrix th,
+.fi-account-matrix td {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    border-top: 1px solid var(--gray-200);
+}
+
+.dark .fi-account-matrix th,
+.dark .fi-account-matrix td {
+    border-top-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+}
+
+.fi-account-matrix thead th {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--gray-500);
+    background: color-mix(in oklab, var(--gray-500) 5%, transparent);
+    white-space: nowrap;
+}
+
+.fi-account-matrix thead small {
+    display: block;
+    font-weight: 400;
+}
+
+.fi-account-matrix .fi-account-matrix-notice {
+    padding-left: 1.5rem;
+    text-align: left;
+    font-weight: 400;
+    min-width: 12rem;
+}
+
+.fi-account-matrix-channel {
+    width: 5.5rem;
+}
+
+.fi-account-matrix-group th {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--gray-500);
+    background: color-mix(in oklab, var(--gray-500) 7%, transparent);
+}
+
+.fi-account-matrix-label {
+    display: block;
+    color: var(--gray-950);
+}
+
+.dark .fi-account-matrix-label {
+    color: var(--color-white);
+}
+
+.fi-account-matrix-hint {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--gray-500);
+}
+
+.fi-account-matrix-na {
+    font-size: 0.8125rem;
+    color: var(--gray-400);
+}
+
+.fi-account-matrix-cell .fi-checkbox-input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Digest and quiet hours ---------------------------------------------------- */
+
+.fi-account-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1.25rem;
+}
+
+.fi-account-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+}
+
+.fi-account-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-950);
+}
+
+.dark .fi-account-label {
+    color: var(--color-white);
+}
+
+.fi-account-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    font-size: 0.875rem;
+}
+
+.fi-account-segmented {
+    display: inline-flex;
+    border: 1px solid var(--gray-300);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.dark .fi-account-segmented {
+    border-color: color-mix(in oklab, var(--color-white) 20%, transparent);
+}
+
+.fi-account-segmented button {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    color: var(--gray-950);
+    background: transparent;
+}
+
+.fi-account-segmented button + button {
+    border-left: 1px solid var(--gray-200);
+}
+
+.dark .fi-account-segmented button {
+    color: var(--color-white);
+}
+
+.fi-account-segmented button.is-active {
+    background: var(--gray-950);
+    color: var(--color-white);
+    font-weight: 500;
+}
+
+.dark .fi-account-segmented button.is-active {
+    background: var(--color-white);
+    color: var(--gray-950);
+}
+
+.fi-account-help-warning {
+    margin-top: 0.75rem;
+    color: var(--warning-600);
+}
+
+/* The side cards -------------------------------------------------------------- */
+
+.fi-account-link-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.fi-account-block {
+    width: 100%;
+    margin-top: 0.75rem;
+}
+
+@media (max-width: 40rem) {
+    .fi-account-matrix th,
+    .fi-account-matrix td {
+        padding: 0.625rem 0.5rem;
+    }
+
+    .fi-account-matrix .fi-account-matrix-notice {
+        padding-left: 1rem;
+        min-width: 9rem;
+    }
+
+    .fi-account-matrix-group th {
+        padding-left: 1rem;
+    }
+
+    .fi-account-segmented {
+        width: 100%;
+    }
+
+    .fi-account-segmented button {
+        flex: 1;
+    }
+
+    .fi-account-field {
+        flex: 1 1 8rem;
+    }
+}

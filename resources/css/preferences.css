@@ -1,0 +1,201 @@
+/* filament-account: preferences */
+
+.fi-account-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1.25rem;
+}
+
+.fi-account-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+}
+
+.fi-account-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-950);
+}
+
+.dark .fi-account-label {
+    color: var(--color-white);
+}
+
+.fi-account-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    font-size: 0.875rem;
+}
+
+.fi-account-segmented {
+    display: inline-flex;
+    border: 1px solid var(--gray-300);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.dark .fi-account-segmented {
+    border-color: color-mix(in oklab, var(--color-white) 20%, transparent);
+}
+
+.fi-account-segmented button {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    color: var(--gray-950);
+    background: transparent;
+}
+
+.fi-account-segmented button + button {
+    border-left: 1px solid var(--gray-200);
+}
+
+.dark .fi-account-segmented button {
+    color: var(--color-white);
+}
+
+.fi-account-segmented button.is-active {
+    background: var(--gray-950);
+    color: var(--color-white);
+    font-weight: 500;
+}
+
+.dark .fi-account-segmented button.is-active {
+    background: var(--color-white);
+    color: var(--gray-950);
+}
+
+/* Appearance choices ----------------------------------------------------- */
+
+.fi-account-choices {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.fi-account-choices-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fi-account-choices-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fi-account-choice {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.625rem;
+    text-align: left;
+    background: transparent;
+    border: 1px solid var(--gray-200);
+    border-radius: 0.75rem;
+    cursor: pointer;
+}
+
+.dark .fi-account-choice {
+    border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+}
+
+.fi-account-choice.is-active {
+    border-color: var(--gray-950);
+    box-shadow: 0 0 0 1px var(--gray-950);
+}
+
+.dark .fi-account-choice.is-active {
+    border-color: var(--color-white);
+    box-shadow: 0 0 0 1px var(--color-white);
+}
+
+.fi-account-choice:focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 2px;
+}
+
+.fi-account-swatch {
+    display: block;
+    height: 5rem;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    background: var(--gray-100);
+}
+
+.fi-account-swatch i {
+    display: block;
+    width: 0.75rem;
+    height: 100%;
+    border-radius: 0.25rem;
+    background: var(--color-white);
+}
+
+.fi-account-mode-dark .fi-account-swatch {
+    background: var(--gray-950);
+}
+
+.fi-account-mode-dark .fi-account-swatch i {
+    background: var(--gray-800);
+}
+
+.fi-account-mode-system .fi-account-swatch {
+    background: linear-gradient(90deg, var(--color-white) 70%, var(--gray-950) 70%);
+}
+
+.fi-account-mode-system .fi-account-swatch i {
+    background: var(--gray-100);
+}
+
+.fi-account-choice-name {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--gray-950);
+}
+
+.dark .fi-account-choice-name {
+    color: var(--color-white);
+}
+
+.fi-account-choice-name small {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+}
+
+.fi-account-field-narrow {
+    max-width: 22rem;
+}
+
+@media (max-width: 40rem) {
+    .fi-account-choices-3,
+    .fi-account-choices-2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fi-account-choice {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .fi-account-swatch {
+        flex: none;
+        width: 4rem;
+        height: 2.5rem;
+        padding: 0.3rem;
+    }
+
+    .fi-account-choice-name {
+        flex: 1;
+    }
+
+    .fi-account-segmented {
+        width: 100%;
+    }
+
+    .fi-account-segmented button {
+        flex: 1;
+    }
+}

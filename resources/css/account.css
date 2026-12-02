@@ -1,0 +1,544 @@
+/*
+ * filament-account: the frame shared by every account page.
+ * Plain CSS over Filament's variables, so it follows the panel's theme
+ * (and Grafite's, when the panel uses it). Each page adds its own file.
+ */
+
+.fi-account {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18.75rem;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.fi-account-wide {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.fi-account-main,
+.fi-account-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+@media (min-width: 80rem) {
+    .fi-account-aside {
+        position: sticky;
+        top: 5.5rem;
+    }
+}
+
+@media (max-width: 79.999rem) {
+    .fi-account {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Cards ---------------------------------------------------------------- */
+
+.fi-account-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.fi-account-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.fi-account-card-footer > .fi-account-help:first-child {
+    margin-right: auto;
+}
+
+.fi-account-help {
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: var(--gray-500);
+}
+
+.dark .fi-account-help {
+    color: var(--gray-400);
+}
+
+.fi-account-card-flush .fi-section-content-ctn {
+    overflow: hidden;
+}
+
+.fi-account-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.fi-account-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+@media (max-width: 40rem) {
+    .fi-account-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Rows ------------------------------------------------------------------ */
+
+.fi-account-rows > * + * {
+    border-top: 1px solid var(--gray-200);
+}
+
+.dark .fi-account-rows > * + * {
+    border-top-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+}
+
+.fi-account-row {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1.5rem;
+}
+
+.fi-account-row-warning {
+    background: color-mix(in oklab, var(--warning-500) 7%, transparent);
+}
+
+.fi-account-row-danger {
+    background: color-mix(in oklab, var(--danger-500) 6%, transparent);
+}
+
+.fi-account-row-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    background: var(--gray-100);
+    color: var(--gray-500);
+}
+
+.dark .fi-account-row-icon {
+    background: color-mix(in oklab, var(--color-white) 6%, transparent);
+    color: var(--gray-400);
+}
+
+.fi-account-row-icon > svg,
+.fi-account-row-icon > .fi-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.fi-account-row-warning .fi-account-row-icon {
+    background: color-mix(in oklab, var(--warning-500) 15%, transparent);
+    color: var(--warning-600);
+}
+
+.fi-account-row-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.fi-account-row-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: var(--gray-950);
+}
+
+.dark .fi-account-row-heading {
+    color: var(--color-white);
+}
+
+.fi-account-row-description {
+    margin-top: 0.125rem;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    color: var(--gray-500);
+}
+
+.dark .fi-account-row-description {
+    color: var(--gray-400);
+}
+
+.fi-account-row-actions {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+@media (max-width: 40rem) {
+    .fi-account-row {
+        flex-wrap: wrap;
+        padding: 0.75rem 1rem;
+    }
+
+    .fi-account-row-text {
+        flex: 1 1 12.5rem;
+    }
+}
+
+.fi-account-group-label {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--gray-500);
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-200);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.dark .fi-account-group-label {
+    color: var(--gray-400);
+    background: color-mix(in oklab, var(--color-white) 3%, transparent);
+    border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+}
+
+.fi-account-mono {
+    font-family: var(--mono-font-family, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 0.8125rem;
+}
+
+.fi-account-muted {
+    color: var(--gray-500);
+}
+
+.dark .fi-account-muted {
+    color: var(--gray-400);
+}
+
+/* Icon tones of a row: success-icon, warning-icon, danger-icon -------- */
+
+.fi-account-row-success-icon .fi-account-row-icon {
+    background: color-mix(in oklab, var(--success-500) 14%, transparent);
+    color: var(--success-600);
+}
+
+.fi-account-row-warning-icon .fi-account-row-icon {
+    background: color-mix(in oklab, var(--warning-500) 15%, transparent);
+    color: var(--warning-600);
+}
+
+.fi-account-row-danger-icon .fi-account-row-icon {
+    background: color-mix(in oklab, var(--danger-500) 12%, transparent);
+    color: var(--danger-600);
+}
+
+.dark .fi-account-row-success-icon .fi-account-row-icon {
+    color: var(--success-400);
+}
+
+.dark .fi-account-row-warning-icon .fi-account-row-icon {
+    color: var(--warning-400);
+}
+
+.dark .fi-account-row-danger-icon .fi-account-row-icon {
+    color: var(--danger-400);
+}
+
+/* Badges with a dot: Verified, Active, This device -------------------- */
+
+.fi-account-dot::before {
+    content: '';
+    display: inline-block;
+    width: 0.375rem;
+    height: 0.375rem;
+    margin-right: 0.25rem;
+    border-radius: 9999px;
+    background: currentColor;
+    vertical-align: middle;
+}
+
+/* Meter: N segments, the first ones .fi-account-meter-on --------------- */
+
+.fi-account-meter {
+    --fi-account-meter-empty: var(--gray-200);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 0.25rem;
+    margin: 0.375rem 0 0.5rem;
+}
+
+.dark .fi-account-meter {
+    --fi-account-meter-empty: color-mix(in oklab, var(--color-white) 12%, transparent);
+}
+
+/* The empty colour comes from a variable, so the filled rules win in dark mode too. */
+.fi-account-meter > span {
+    height: 0.25rem;
+    border-radius: 9999px;
+    background: var(--fi-account-meter-empty);
+}
+
+.fi-account-meter > .fi-account-meter-on {
+    background: var(--success-600);
+}
+
+/* Summary (right-hand column) ------------------------------------------ */
+
+.fi-account-summary {
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: var(--color-white);
+    box-shadow: 0 0 0 1px var(--gray-950-5, color-mix(in oklab, var(--gray-950) 5%, transparent)), 0 1px 2px color-mix(in oklab, var(--gray-950) 5%, transparent);
+}
+
+.dark .fi-account-summary {
+    background: var(--gray-900);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-white) 10%, transparent);
+}
+
+.fi-account-summary-heading {
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gray-950);
+}
+
+.dark .fi-account-summary-heading {
+    color: var(--color-white);
+}
+
+.fi-account-summary-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: var(--gray-600);
+}
+
+.dark .fi-account-summary-body {
+    color: var(--gray-400);
+}
+
+.fi-account-summary-body > p {
+    margin: 0.25rem 0;
+}
+
+.fi-account-kv {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.3125rem 0;
+}
+
+.fi-account-kv-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gray-500);
+}
+
+.fi-account-kv-value {
+    font-weight: 500;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--gray-950);
+}
+
+.dark .fi-account-kv-value {
+    color: var(--color-white);
+}
+
+.fi-account-summary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+    font-weight: 500;
+    color: var(--gray-950);
+}
+
+.dark .fi-account-summary-link {
+    color: var(--color-white);
+}
+
+.fi-account-summary-link:hover {
+    text-decoration: underline;
+}
+
+/* Empty states -------------------------------------------------------- */
+
+.fi-account-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+}
+
+.fi-account-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 0.5rem;
+    border-radius: 0.75rem;
+    background: var(--gray-100);
+    color: var(--gray-500);
+}
+
+.dark .fi-account-empty-icon {
+    background: color-mix(in oklab, var(--color-white) 6%, transparent);
+    color: var(--gray-400);
+}
+
+.fi-account-empty-icon > svg {
+    width: 1.375rem;
+    height: 1.375rem;
+}
+
+.fi-account-empty-heading {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--gray-950);
+}
+
+.dark .fi-account-empty-heading {
+    color: var(--color-white);
+}
+
+.fi-account-empty-description {
+    max-width: 26rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: var(--gray-500);
+}
+
+.fi-account-empty-actions {
+    margin-top: 0.75rem;
+}
+
+/* Accessibility preferences (classes on <html>) ------------------------ */
+
+html.fi-account-larger-text {
+    font-size: 112%;
+}
+
+html.fi-account-underline-links a:not(.fi-btn):not(.fi-dropdown-list-item):not(.fi-sidebar-item-btn):not(.fi-tabs-item) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+html.fi-account-more-contrast {
+    --gray-400: var(--gray-600);
+    --gray-500: var(--gray-700);
+}
+
+html.dark.fi-account-more-contrast {
+    --gray-400: var(--gray-200);
+    --gray-500: var(--gray-300);
+}
+
+html.fi-account-reduce-motion *,
+html.fi-account-reduce-motion *::before,
+html.fi-account-reduce-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+/* Sign in with a connected account (login page) ------------------------ */
+
+.fi-account-oauth {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.fi-account-oauth-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--gray-500);
+}
+
+.fi-account-oauth-divider::before,
+.fi-account-oauth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-200);
+}
+
+.dark .fi-account-oauth-divider::before,
+.dark .fi-account-oauth-divider::after {
+    background: color-mix(in oklab, var(--color-white) 10%, transparent);
+}
+
+.fi-account-oauth-button {
+    width: 100%;
+}
+
+/* On / off switch (a <button role="switch"> with .is-on) ---------------- */
+
+.fi-account-switch {
+    position: relative;
+    flex: none;
+    width: 2.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    background: var(--gray-300);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.fi-account-switch::after {
+    content: '';
+    position: absolute;
+    top: 0.1875rem;
+    left: 0.1875rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+    transition: transform 0.15s ease;
+}
+
+.fi-account-switch.is-on {
+    background: var(--primary-600);
+}
+
+.fi-account-switch.is-on::after {
+    transform: translateX(1rem);
+}
+
+.fi-account-switch:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.fi-account-switch:focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 2px;
+}
+
+.dark .fi-account-switch {
+    background: var(--gray-600);
+}
+
+.dark .fi-account-switch.is-on {
+    background: var(--primary-500);
+}

@@ -1,0 +1,77 @@
+{
+    "name": "anselmocossa/filament-account",
+    "description": "A complete account area for Filament panels: profile with contacts, security with devices and two-factor by app, e-mail, SMS or WhatsApp, notification preferences per event and channel, personal preferences, API keys, webhooks, an MCP server page and a personal activity log.",
+    "keywords": [
+        "laravel",
+        "filament",
+        "filament-plugin",
+        "account",
+        "profile",
+        "two-factor",
+        "sessions",
+        "api-keys",
+        "webhooks",
+        "mcp"
+    ],
+    "homepage": "https://github.com/anselmocossa/filament-account",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Anselmo Cossa",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "filament/filament": "^5.0",
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "spatie/laravel-package-tools": "^1.16"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.0",
+        "laravel/sanctum": "^4.0",
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "pestphp/pest": "^3.0|^4.0",
+        "pestphp/pest-plugin-laravel": "^3.0|^4.0",
+        "pestphp/pest-plugin-livewire": "^3.0|^4.0",
+        "spatie/laravel-permission": "^6.0|^7.0|^8.0"
+    },
+    "suggest": {
+        "laravel/sanctum": "for the API keys page",
+        "laravel/socialite": "for connected accounts (sign in with Google, Microsoft...)",
+        "anselmocossa/filament-theme-grafite": "to pick the theme on the Preferences page",
+        "anselmokossa/filament-notifications-history": "for the inbox link on the Notifications page",
+        "spatie/laravel-passkeys": "for the passkeys row on the Security page"
+    },
+    "autoload": {
+        "psr-4": {
+            "Filament\\Account\\": "src/",
+            "Filament\\Account\\Database\\Factories\\": "database/factories/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Filament\\Account\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest --no-coverage",
+        "lint": "vendor/bin/pint"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Filament\\Account\\AccountServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
