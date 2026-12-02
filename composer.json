@@ -41,7 +41,6 @@
         "laravel/sanctum": "for the API keys page",
         "laravel/socialite": "for connected accounts (sign in with Google, Microsoft...)",
         "anselmocossa/filament-theme-grafite": "to pick the theme on the Preferences page",
-        "anselmokossa/filament-notifications-history": "for the inbox link on the Notifications page",
         "spatie/laravel-passkeys": "for the passkeys row on the Security page"
     },
     "autoload": {

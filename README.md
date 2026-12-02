@@ -299,9 +299,9 @@ A line shows the text of `filament-account::{group}.activity.{event}` when the t
 
 - [`anselmocossa/filament-theme-grafite`](https://github.com/anselmocossa/filament-theme-grafite): Preferences
   offers the themes the panel published.
-- [`anselmokossa/filament-notifications-history`](https://github.com/anselmokossa/filament-notifications-history):
-  Notifications links to the inbox and counts the unread ones.
-- `filament/spatie-laravel-permission` / Shield: the roles show on the profile; use them in
+- A notifications inbox: set its address with `inboxUrl()` and Notifications links to it. Filament's database
+  notifications give the unread count.
+- `spatie/laravel-permission` (and Filament Shield): the roles show on the profile; use them in
   `maxApiPermissionsUsing()` and `canReceiveWebhookUsing()`.
 
 ## A note for page authors
