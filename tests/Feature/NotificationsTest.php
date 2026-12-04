@@ -76,7 +76,7 @@ it('only turns phone channels on with a sender and a verified phone', function (
         ->assertSet('channels.whatsapp', true);
 
     // Without a sender the channel is not offered at all.
-    config(['account.senders.whatsapp' => null]);
+    Account::setOption('senders.whatsapp', null);
 
     expect(NotificationRouter::offered())->toBe(['database', 'mail', 'sms']);
 });

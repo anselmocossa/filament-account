@@ -4,6 +4,15 @@ All notable changes to `anselmocossa/filament-account` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-04
+
+### Fixed
+
+- `php artisan config:cache` (and `optimize`) failed as soon as an option held a closure, a form component or a rule
+  (`profileFields()`, `sendSmsUsing()`, `passwordRule()`...). Those options now stay out of the config and are kept
+  for the request; the cacheable ones are still written to `config('account')`. To change an option at run time use
+  `Account::setOption($key, $value)`.
+
 ## [1.0.1] - 2026-12-04
 
 ### Fixed

@@ -604,7 +604,7 @@ class AccountPlugin implements Plugin
     protected function applyOptions(): void
     {
         foreach ($this->options as $key => $value) {
-            config(["account.{$key}" => $value]);
+            Account::setOption($key, $value);
         }
     }
 

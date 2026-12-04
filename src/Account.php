@@ -41,11 +41,59 @@ class Account
     protected static array $settings = [];
 
     /**
+     * Options of the plugin object that cannot live in the config (closures,
+     * form components, rules): kept here so that `config:cache` still works.
+     *
+     * @var array<string, mixed>
+     */
+    protected static array $runtimeOptions = [];
+
+    /**
      * A value of config/account.php, as set by the plugin object or the file.
      */
     public static function option(string $key, mixed $default = null): mixed
     {
+        if (array_key_exists($key, static::$runtimeOptions)) {
+            return static::$runtimeOptions[$key];
+        }
+
         return config("account.{$key}", $default);
+    }
+
+    /**
+     * Sets an option of the plugin object: in the config when it can be cached,
+     * otherwise only for this request.
+     */
+    public static function setOption(string $key, mixed $value): void
+    {
+        if (static::cacheable($value)) {
+            unset(static::$runtimeOptions[$key]);
+            config(["account.{$key}" => $value]);
+
+            return;
+        }
+
+        static::$runtimeOptions[$key] = $value;
+    }
+
+    public static function flushOptions(): void
+    {
+        static::$runtimeOptions = [];
+    }
+
+    protected static function cacheable(mixed $value): bool
+    {
+        if (is_array($value)) {
+            foreach ($value as $item) {
+                if (! static::cacheable($item)) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        return $value === null || is_scalar($value);
     }
 
     public static function pageEnabled(string $page): bool

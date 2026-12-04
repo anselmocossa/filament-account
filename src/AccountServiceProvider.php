@@ -45,6 +45,7 @@ class AccountServiceProvider extends PackageServiceProvider
 
     public function packageRegistered(): void
     {
+        Account::flushOptions();
         $this->app->singleton(NotificationRouter::class);
         $this->app->singleton(WebhookDispatcher::class);
     }
