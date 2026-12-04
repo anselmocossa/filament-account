@@ -4,7 +4,7 @@
 [![Total Downloads](https://img.shields.io/packagist/dt/anselmocossa/filament-account.svg?style=flat-square)](https://packagist.org/packages/anselmocossa/filament-account)
 [![License](https://img.shields.io/packagist/l/anselmocossa/filament-account.svg?style=flat-square)](LICENSE.md)
 
-<img src="https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/directory-cover-screenshot.jpg" alt="Account for Filament: account navigation, security check-up and recent activity" class="filament-hidden">
+<img src="https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/plugin-cover.jpg" alt="Filament Account: profile, sign-in security and activity" class="filament-hidden">
 
 A complete "My account" area for Filament v5 panels. It replaces the panel's profile page with eight pages that
 share one layout: a menu on the left, the work in the middle and a summary on the right.
