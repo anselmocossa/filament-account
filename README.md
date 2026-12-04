@@ -4,7 +4,7 @@
 [![Total Downloads](https://img.shields.io/packagist/dt/anselmocossa/filament-account.svg?style=flat-square)](https://packagist.org/packages/anselmocossa/filament-account)
 [![License](https://img.shields.io/packagist/l/anselmocossa/filament-account.svg?style=flat-square)](LICENSE.md)
 
-<img src="art/security.png" alt="Account for Filament" class="filament-hidden">
+<img src="https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/directory-cover.jpg" alt="Account for Filament: account navigation, security check-up and recent activity" class="filament-hidden">
 
 A complete "My account" area for Filament v5 panels. It replaces the panel's profile page with eight pages that
 share one layout: a menu on the left, the work in the middle and a summary on the right.
@@ -31,34 +31,34 @@ Sanctum's tokens and Laravel's notifications: it adds tables of its own and no c
 
 ## Screenshots
 
-![Profile](art/profile.png)
+![Profile](https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/profile.png)
 *Profile: personal details, verified contacts and, on the right, the account and its protection.*
 
-![Security](art/security.png)
+![Security](https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/security.png)
 *Security: the check-up, the ways to sign in, two-step verification and the devices. Recent activity on the right.*
 
-![Notifications](art/notifications.png)
+![Notifications](https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/notifications.png)
 *Notifications: the channels, then the channel of each alert, grouped as the application declares them.*
 
-![Preferences](art/preferences.png)
+![Preferences](https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/preferences.png)
 *Preferences: saved as you click, with a preview of the formats on the right.*
 
-![API keys](art/api-keys.png)
+![API keys](https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/api-keys.png)
 *API keys: the permissions, the last use and the expiry of each key, and how to call the API.*
 
-![Webhooks](art/webhooks.png)
+![Webhooks](https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/webhooks.png)
 *Webhooks: the events the application offers and how to check the signature.*
 
-![MCP server](art/mcp.png)
+![MCP server](https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/mcp.png)
 *MCP server: the address and one-click setup for the assistants that support it.*
 
-![Activity](art/activity.png)
+![Activity](https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/activity.png)
 *Activity: grouped by day, searchable, with the last 24 hours and the places you signed in from.*
 
-![Dark mode](art/security-dark.png)
+![Dark mode](https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/security-dark.png)
 *Dark mode.*
 
-<img src="art/security-phone.png" alt="On a phone" width="320">
+<img src="https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/security-phone.png" alt="On a phone" width="320">
 
 *On a phone the menu becomes a select at the top and the summary goes under the page.*
 
