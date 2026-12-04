@@ -603,6 +603,8 @@ class AccountPlugin implements Plugin
      */
     protected function applyOptions(): void
     {
+        Account::resetOptions();
+
         foreach ($this->options as $key => $value) {
             Account::setOption($key, $value);
         }

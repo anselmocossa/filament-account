@@ -66,6 +66,10 @@ class Account
      */
     public static function setOption(string $key, mixed $value): void
     {
+        if (! array_key_exists($key, static::$replaced)) {
+            static::$replaced[$key] = config("account.{$key}");
+        }
+
         if (static::cacheable($value)) {
             unset(static::$runtimeOptions[$key]);
             config(["account.{$key}" => $value]);
@@ -76,9 +80,32 @@ class Account
         static::$runtimeOptions[$key] = $value;
     }
 
+    /**
+     * The config values that setOption() replaced, to put them back when the
+     * next panel applies its own options.
+     *
+     * @var array<string, mixed>
+     */
+    protected static array $replaced = [];
+
     public static function flushOptions(): void
     {
         static::$runtimeOptions = [];
+        static::$replaced = [];
+    }
+
+    /**
+     * Undoes the options of the last panel, so that a panel booted after
+     * another one in the same process does not keep its options.
+     */
+    public static function resetOptions(): void
+    {
+        foreach (static::$replaced as $key => $value) {
+            config(["account.{$key}" => $value]);
+        }
+
+        static::$runtimeOptions = [];
+        static::$replaced = [];
     }
 
     protected static function cacheable(mixed $value): bool

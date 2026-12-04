@@ -4,6 +4,14 @@ All notable changes to `anselmocossa/filament-account` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-04
+
+### Fixed
+
+- Several panels with the plugin in the same process (tests, queue workers): a panel no longer keeps the options
+  of the panel booted before it, such as its `profileFields()`. Each panel puts back the values the previous one
+  replaced before applying its own.
+
 ## [1.0.2] - 2026-12-04
 
 ### Fixed
