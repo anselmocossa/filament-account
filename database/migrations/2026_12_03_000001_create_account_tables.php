@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('account_settings', function (Blueprint $table): void {
             $table->id();
-            $table->morphs('user');
+            $this->userMorphs($table);
             $table->json('profile')->nullable();
             $table->json('preferences')->nullable();
             $table->json('notifications')->nullable();
@@ -27,7 +27,7 @@ return new class extends Migration
 
         Schema::create('account_contacts', function (Blueprint $table): void {
             $table->id();
-            $table->morphs('user');
+            $this->userMorphs($table);
             $table->string('type', 10);
             $table->string('value');
             $table->json('purposes')->nullable();
@@ -45,7 +45,7 @@ return new class extends Migration
 
         Schema::create('account_trusted_devices', function (Blueprint $table): void {
             $table->id();
-            $table->morphs('user');
+            $this->userMorphs($table);
             $table->string('token', 64)->unique();
             $table->string('user_agent', 500)->nullable();
             $table->timestamp('trusted_until');
@@ -55,7 +55,7 @@ return new class extends Migration
 
         Schema::create('account_devices', function (Blueprint $table): void {
             $table->id();
-            $table->morphs('user');
+            $this->userMorphs($table);
             $table->string('session_id')->index();
             $table->foreignId('trusted_device_id')->nullable()->constrained('account_trusted_devices')->nullOnDelete();
             $table->string('ip_address', 45)->nullable();
@@ -68,7 +68,7 @@ return new class extends Migration
 
         Schema::create('account_activities', function (Blueprint $table): void {
             $table->id();
-            $table->morphs('user');
+            $this->userMorphs($table);
             $table->string('category', 20)->index();
             $table->string('event', 80);
             $table->json('properties')->nullable();
@@ -83,7 +83,7 @@ return new class extends Migration
 
         Schema::create('account_api_keys', function (Blueprint $table): void {
             $table->id();
-            $table->morphs('user');
+            $this->userMorphs($table);
             $table->unsignedBigInteger('token_id')->unique();
             $table->string('hint', 20)->nullable();
             $table->json('permissions')->nullable();
@@ -95,7 +95,7 @@ return new class extends Migration
 
         Schema::create('account_webhooks', function (Blueprint $table): void {
             $table->id();
-            $table->morphs('user');
+            $this->userMorphs($table);
             $table->string('url', 2000);
             $table->string('description')->nullable();
             $table->json('events')->nullable();
@@ -129,7 +129,7 @@ return new class extends Migration
 
         Schema::create('account_connected_accounts', function (Blueprint $table): void {
             $table->id();
-            $table->morphs('user');
+            $this->userMorphs($table);
             $table->string('provider', 40);
             $table->string('provider_id');
             $table->string('email')->nullable();
@@ -138,6 +138,43 @@ return new class extends Migration
 
             $table->unique(['provider', 'provider_id']);
         });
+    }
+
+    /**
+     * The user columns follow the key of the users: integer ids, UUIDs or ULIDs.
+     * `account.user_key_type` (int, uuid or ulid) forces one; otherwise the type
+     * of `users.id` decides, and anything else keeps Laravel's default morphs.
+     */
+    private function userMorphs(Blueprint $table): void
+    {
+        $type = config('account.user_key_type') ?? $this->detectUserKeyType();
+
+        match ($type) {
+            'uuid' => $table->uuidMorphs('user'),
+            'ulid' => $table->ulidMorphs('user'),
+            'int' => $table->numericMorphs('user'),
+            default => $table->morphs('user'),
+        };
+    }
+
+    private function detectUserKeyType(): ?string
+    {
+        $model = config('account.user_model') ?? config('auth.providers.users.model');
+        $table = is_string($model) && class_exists($model) ? (new $model)->getTable() : 'users';
+
+        if (! Schema::hasTable($table) || ! Schema::hasColumn($table, 'id')) {
+            return null;
+        }
+
+        $column = collect(Schema::getColumns($table))->firstWhere('name', 'id');
+        $name = strtolower((string) ($column['type_name'] ?? ''));
+        $full = strtolower((string) ($column['type'] ?? ''));
+
+        return match (true) {
+            str_contains($full, '(26)') => 'ulid',
+            $name === 'uuid', $name === 'uniqueidentifier', str_contains($name, 'char'), str_contains($name, 'text') => 'uuid',
+            default => null,
+        };
     }
 
     public function down(): void

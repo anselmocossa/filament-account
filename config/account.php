@@ -16,6 +16,12 @@ return [
      */
     'user_model' => null,
 
+    /*
+     * The key of the users in the account tables: 'int', 'uuid' or 'ulid'.
+     * Null reads the type of users.id when the migration runs.
+     */
+    'user_key_type' => null,
+
     'user_menu' => [
         // Replace the panel's "Profile" item with "My account".
         'replace_profile' => true,

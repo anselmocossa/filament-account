@@ -4,6 +4,14 @@ All notable changes to `anselmocossa/filament-account` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-04
+
+### Fixed
+
+- Apps whose users have UUID or ULID keys: the account tables take the key type of `users.id` when the migration
+  runs, instead of integer columns that refused every insert. The new `account.user_key_type` option (`int`, `uuid`
+  or `ulid`) forces one.
+
 ## [1.0.0] - 2026-12-02
 
 First release.
