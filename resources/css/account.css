@@ -463,32 +463,77 @@ html.fi-account-reduce-motion *::after {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    margin-top: 1.5rem;
 }
 
+/* The "or" in a dark circle on a thin line, as on the Education login. */
 .fi-account-oauth-divider {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    font-size: 0.8125rem;
-    color: var(--gray-500);
+    justify-content: center;
+    margin-bottom: 0.75rem;
 }
 
-.fi-account-oauth-divider::before,
-.fi-account-oauth-divider::after {
+.fi-account-oauth-divider::before {
     content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--gray-200);
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    border-top: 1px solid var(--gray-200);
 }
 
-.dark .fi-account-oauth-divider::before,
-.dark .fi-account-oauth-divider::after {
-    background: color-mix(in oklab, var(--color-white) 10%, transparent);
+.dark .fi-account-oauth-divider::before {
+    border-top-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+}
+
+.fi-account-oauth-divider span {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    background: #111827;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.dark .fi-account-oauth-divider span {
+    background: #fff;
+    color: #111827;
 }
 
 .fi-account-oauth-button {
     width: 100%;
+}
+
+.fi-account-oauth-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.fi-account-oauth-label svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+}
+
+/* The code of "Sign in with a code" and of the second step, across the card. */
+.fi-simple-page .fi-one-time-code-input-ctn {
+    width: 100%;
+}
+
+/* Filament 5.7 and later (5.6 lays the digits out by letter spacing, so it keeps its own width). */
+.fi-simple-page .fi-one-time-code-input-digit {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
 }
 
 /* On / off switch (a <button role="switch"> with .is-on) ---------------- */

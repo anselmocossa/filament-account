@@ -38,7 +38,7 @@ class AccountServiceProvider extends PackageServiceProvider
             ->hasConfigFile('account')
             ->hasViews('filament-account')
             ->hasTranslations()
-            ->hasMigrations(['2026_12_03_000001_create_account_tables'])
+            ->hasMigrations(['2026_12_03_000001_create_account_tables', '2026_12_10_000001_create_account_login_codes_table'])
             ->runsMigrations()
             ->hasCommands([PruneCommand::class, SendDigestsCommand::class, WarnExpiringKeysCommand::class]);
     }

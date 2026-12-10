@@ -72,6 +72,25 @@ return [
         ],
     ],
 
+    'login' => [
+        // The e-mail first: the password shows after "Sign in".
+        'email_first' => false,
+        // "Sign in with a code": six digits by e-mail instead of the password.
+        'code' => [
+            'enabled' => false,
+            'minutes' => 10,
+            'resend_seconds' => 60,
+            'attempts' => 5,
+        ],
+        // Signing in with a connected provider (Google, Microsoft...).
+        'providers' => [
+            // Find the account by the provider's e-mail, without connecting it first.
+            'by_email' => false,
+            // Leave the second step to the provider, which does its own.
+            'skip_two_factor' => false,
+        ],
+    ],
+
     'security' => [
         // Sensitive actions ask for the password again after this many minutes.
         'password_confirmation_minutes' => 120,

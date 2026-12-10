@@ -4,6 +4,31 @@ All notable changes to `anselmocossa/filament-account` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-10
+
+### Added
+
+- A sign-in page, ported from the TED products' login and turned on from the plugin object; every option is off by
+  default, so a panel that does not call them keeps the 1.0 login.
+- `emailFirstLogin()`: the page asks for the e-mail first and shows the password after "Sign in".
+- `loginWithCode()`: "Sign in with a code" sends six digits by e-mail (10 minutes, a minute between codes, five
+  attempts; all three can be changed). Only the hash of the code is kept and the page answers the same whether the
+  e-mail has an account or not. The code replaces the password, never the second step: a person with two-step
+  verification answers the same challenge as after the password, unless the device is trusted. New table
+  `account_login_codes`: run `php artisan migrate`.
+- `providerSignIn()`: "Sign in with Google" or "Microsoft" finds the account by the provider's e-mail, without
+  connecting it first, and never creates one; the second step is left to the provider, which does its own.
+- The provider buttons show the Google and Microsoft logos and the "or" in a circle on a line, and hide while the
+  second step is on screen.
+- `account:prune` removes the sign-in codes older than a day.
+
+### Changed
+
+- A custom login page gets the sign-in options by extending `Filament\Account\Auth\Pages\Login`; the
+  `TrustsDevices` trait still gives the trusted devices only.
+
+Run `php artisan filament:assets` after updating: the stylesheet changed.
+
 ## [1.0.3] - 2026-12-04
 
 ### Fixed

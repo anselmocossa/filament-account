@@ -6,7 +6,10 @@ use Filament\Account\Account;
 use Filament\Account\Models\ConnectedAccount;
 use Filament\Account\Pages\Profile;
 use Filament\Facades\Filament;
+use Filament\Models\Contracts\FilamentUser;
 use Filament\Notifications\Notification;
+use Illuminate\Auth\EloquentUserProvider;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Str;
@@ -63,20 +66,50 @@ class ConnectedAccountController
             return redirect()->to(Profile::getUrl());
         }
 
+        return $this->signInGuest($provider, $name, (string) $social->getId(), $social->getEmail());
+    }
+
+    /**
+     * A guest's sign-in with a provider: the connected account, or the e-mail
+     * with providerSignIn(), finds the person. It never creates an account.
+     */
+    public function signInGuest(string $provider, string $name, string $providerId, ?string $email): RedirectResponse
+    {
+        $existing = ConnectedAccount::query()->where('provider', $provider)->where('provider_id', $providerId)->first();
         $owner = $existing?->user;
+        $byEmail = (bool) Account::option('login.providers.by_email', false);
+
+        // providerSignIn(): the e-mail the provider gives finds the account,
+        // without connecting it first. It never creates one.
+        if (! $owner instanceof Model && $byEmail) {
+            $owner = $this->userByEmail($email);
+        }
 
         if (! $owner instanceof Model) {
-            Notification::make()->warning()->title(__('filament-account::profile.connected.not_found', ['provider' => $name]))->send();
+            $message = $byEmail
+                ? __('filament-account::login.no_account')
+                : __('filament-account::profile.connected.not_found', ['provider' => $name]);
+
+            Notification::make()->warning()->title($message)->send();
 
             return redirect()->to(Filament::getLoginUrl());
         }
 
-        // A connected account replaces the password, never the second step.
-        foreach (Filament::getMultiFactorAuthenticationProviders() as $multiFactor) {
-            if ($multiFactor->isEnabled($owner)) {
-                Notification::make()->warning()->title(__('filament-account::profile.connected.needs_second_step'))->send();
+        if ($owner instanceof FilamentUser && ! $owner->canAccessPanel(Filament::getCurrentOrDefaultPanel())) {
+            Notification::make()->warning()->title(__('filament-account::login.no_account'))->send();
 
-                return redirect()->to(Filament::getLoginUrl());
+            return redirect()->to(Filament::getLoginUrl());
+        }
+
+        // A connected account replaces the password. The second step stays,
+        // unless providerSignIn() leaves it to the provider (Google, Microsoft 365).
+        if (! Account::option('login.providers.skip_two_factor', false)) {
+            foreach (Filament::getMultiFactorAuthenticationProviders() as $multiFactor) {
+                if ($multiFactor->isEnabled($owner)) {
+                    Notification::make()->warning()->title(__('filament-account::profile.connected.needs_second_step'))->send();
+
+                    return redirect()->to(Filament::getLoginUrl());
+                }
             }
         }
 
@@ -84,6 +117,26 @@ class ConnectedAccountController
         session()->regenerate();
 
         return redirect()->intended(Filament::getUrl());
+    }
+
+    /**
+     * The account with this e-mail, in any case.
+     */
+    protected function userByEmail(?string $email): ?Model
+    {
+        $email = mb_strtolower(trim((string) $email));
+
+        if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+            return null;
+        }
+
+        $provider = Filament::auth()->getProvider(); // @phpstan-ignore-line
+
+        $user = $provider instanceof EloquentUserProvider
+            ? $provider->createModel()->newQuery()->whereRaw('lower(email) = ?', [$email])->first()
+            : $provider->retrieveByCredentials(['email' => $email]);
+
+        return $user instanceof Model && $user instanceof Authenticatable ? $user : null;
     }
 
     protected function ensureProvider(string $provider): void

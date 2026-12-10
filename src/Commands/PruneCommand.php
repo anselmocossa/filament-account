@@ -4,6 +4,7 @@ namespace Filament\Account\Commands;
 
 use Closure;
 use Filament\Account\Account;
+use Filament\Account\Auth\LoginCodes;
 use Filament\Account\Models\AccountSettings;
 use Filament\Account\Models\Activity;
 use Filament\Account\Models\ApiKey;
@@ -16,6 +17,7 @@ use Filament\Account\Models\WebhookDelivery;
 use Filament\Account\Support\DataExport;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Schema;
 use Throwable;
 
 /**
@@ -53,6 +55,10 @@ class PruneCommand extends Command
 
         $count = TrustedDevice::query()->where('trusted_until', '<', now())->delete();
         $this->components->info("Trusted devices: {$count}");
+
+        if (Schema::hasTable('account_login_codes')) {
+            $this->components->info('Login codes: '.LoginCodes::prune());
+        }
 
         $count = WebhookDelivery::query()->where('created_at', '<', now()->subDays(30))->delete();
         $this->components->info("Webhook deliveries: {$count}");

@@ -3,6 +3,7 @@
 namespace Filament\Account;
 
 use Closure;
+use Filament\Account\Auth\LoginCodes;
 use Filament\Account\Auth\Pages\Login;
 use Filament\Account\Auth\SmsAuthentication;
 use Filament\Account\Auth\TrustedDevices;
@@ -312,6 +313,47 @@ class AccountPlugin implements Plugin
         return $this->set('senders.whatsapp', $sender);
     }
 
+    // Login --------------------------------------------------------------------
+
+    /**
+     * The e-mail first: the password shows after "Sign in". Uses the plugin's
+     * login page when the panel has Filament's own.
+     */
+    public function emailFirstLogin(bool $condition = true): static
+    {
+        return $this->set('login.email_first', $condition);
+    }
+
+    /**
+     * "Sign in with a code": six digits by e-mail instead of the password. A
+     * person with two-step verification still answers the challenge after it.
+     */
+    public function loginWithCode(bool $condition = true, ?int $minutes = null, ?int $resendSeconds = null, ?int $attempts = null): static
+    {
+        $this->set('login.code.enabled', $condition);
+
+        foreach (['minutes' => $minutes, 'resend_seconds' => $resendSeconds, 'attempts' => $attempts] as $key => $value) {
+            if ($value !== null) {
+                $this->set("login.code.{$key}", $value);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * Signing in with the providers of connectedAccounts() (Google, Microsoft...).
+     * $byEmail finds the account by the e-mail the provider gives, without
+     * connecting it first (it never creates one). $skipTwoFactor leaves the
+     * second step to the provider, which does its own.
+     */
+    public function providerSignIn(bool $byEmail = true, bool $skipTwoFactor = true): static
+    {
+        $this->set('login.providers.by_email', $byEmail);
+
+        return $this->set('login.providers.skip_two_factor', $skipTwoFactor);
+    }
+
     // Notifications ------------------------------------------------------------
 
     /**
@@ -559,8 +601,9 @@ class AccountPlugin implements Plugin
 
         $panel->pages([AccountCluster::class, ...array_values(static::PAGES)]);
 
-        // Filament's own login gets trusted devices; a custom one adds the trait.
-        if ($panel->getLoginRouteAction() === BaseLogin::class && TrustedDevices::enabled()) {
+        // Filament's own login gets trusted devices, the e-mail first and the
+        // code; a custom login extends Login or adds the TrustsDevices trait.
+        if ($panel->getLoginRouteAction() === BaseLogin::class && (TrustedDevices::enabled() || Login::emailFirst() || LoginCodes::enabled())) {
             $panel->login(Login::class);
         }
 

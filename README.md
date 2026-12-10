@@ -26,6 +26,9 @@ share one layout: a menu on the left, the work in the middle and a summary on th
 - **Activity**: what happened with the account in the last 90 days, with "It was me" / "It was not me" and a CSV
   export.
 
+And, when you turn them on, a **sign-in page** that asks for the e-mail first, signs in with a six-digit code by
+e-mail instead of the password (the second step still applies) and with Google or Microsoft in one click.
+
 Everything is configured from `AccountPlugin::make()`. The plugin uses Filament's own two-step verification,
 Sanctum's tokens and Laravel's notifications: it adds tables of its own and no column to `users`.
 
@@ -113,18 +116,61 @@ You do not need `->profile()`.
 
 ### A custom login page
 
-The plugin swaps Filament's login page for one that offers "Don't ask for the code on this device". If the panel
-has its own login page, add the trait to it:
+The plugin swaps Filament's login page for its own, which offers "Don't ask for the code on this device" and the
+sign-in options below. If the panel has its own login page, extend the plugin's:
 
 ```php
-use Filament\Account\Auth\Concerns\TrustsDevices;
-use Filament\Auth\Pages\Login as BaseLogin;
+use Filament\Account\Auth\Pages\Login as AccountLogin;
 
-class Login extends BaseLogin
+class Login extends AccountLogin
 {
-    use TrustsDevices;
+    // your changes
 }
 ```
+
+A login page that has to extend another class can add the `Filament\Account\Auth\Concerns\TrustsDevices` trait
+instead: it gets the trusted devices, not the sign-in options.
+
+### Sign-in
+
+Three options change the login page. They are off by default: a panel that does not call them keeps Filament's
+login, with trusted devices.
+
+```php
+AccountPlugin::make()
+    ->emailFirstLogin()
+    ->loginWithCode()
+    ->connectedAccounts(['google', 'microsoft'])
+    ->providerSignIn();
+```
+
+![Sign-in](https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/login.png)
+*The e-mail first, "Sign in with a code" beside "Sign in", and the providers under the "or".*
+
+- `emailFirstLogin()`: the page asks for the e-mail; the password shows after "Sign in".
+- `loginWithCode()`: "Sign in with a code" sends six digits to the e-mail, valid for 10 minutes, with a minute
+  between codes and five attempts (`loginWithCode(minutes: 10, resendSeconds: 60, attempts: 5)`). Only the hash of
+  the code is kept, and the page gives the same answer whether the e-mail has an account or not.
+- `providerSignIn()`: the provider buttons find the account by the e-mail the provider gives, without connecting
+  it first, and never create one.
+
+![Sign in with a code](https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/login-code.png)
+*The code goes to the e-mail; "Use the password" goes back.*
+
+**The second step.** The code replaces the password, never the second step: a person with two-step verification
+answers it after the code, as after the password, unless the device is trusted. A provider is different: Google
+and Microsoft 365 ask for their own second step, so `providerSignIn()` does not ask for another one. To keep the
+1.0 rules (only connected accounts, refused for an account with two-step verification) call
+`providerSignIn(byEmail: false, skipTwoFactor: false)` or leave it out.
+
+![The second step after the code](https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/login-second-step.png)
+*After the code, the same challenge as after the password, with "Don't ask for the code on this device".*
+
+The providers need `laravel/socialite` and their keys in `config/services.php`; Microsoft uses the `microsoft`
+driver of `socialiteproviders/microsoft`. Google and Microsoft show their logo on the button.
+
+![Sign-in in dark mode](https://raw.githubusercontent.com/anselmocossa/filament-account/main/art/login-dark.png)
+*Dark mode.*
 
 ### Scheduled commands
 
@@ -135,8 +181,8 @@ Schedule::command('account:warn-expiring-keys')->daily();
 Schedule::command('account:send-digests')->hourly();
 ```
 
-- `account:prune` removes old activity, ended sessions, expired trusted devices and old webhook deliveries, and
-  deletes the accounts whose grace period is over.
+- `account:prune` removes old activity, ended sessions, expired trusted devices, old webhook deliveries and old
+  sign-in codes, and deletes the accounts whose grace period is over.
 - `account:warn-expiring-keys` warns about keys that expire soon and revokes the unused ones.
 - `account:send-digests` sends the daily and weekly digests at each person's hour.
 
@@ -165,6 +211,11 @@ AccountPlugin::make()
     ->connectedAccounts(['google', 'microsoft'])        // needs laravel/socialite
     ->dataExport(fn (User $user): array => ['orders.csv' => $csv])     // adds your files to the ZIP
     ->deleteAccount(true, graceDays: 14, using: fn (User $user) => $user->forceDelete())
+
+    // Sign-in (off by default)
+    ->emailFirstLogin()                                 // the password shows after "Sign in"
+    ->loginWithCode(minutes: 10, resendSeconds: 60, attempts: 5)       // six digits by e-mail
+    ->providerSignIn(byEmail: true, skipTwoFactor: true)               // with connectedAccounts()
 
     // Security
     ->passwordConfirmation(120)                         // minutes before sensitive actions ask again
