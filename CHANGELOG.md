@@ -4,6 +4,20 @@ All notable changes to `anselmocossa/filament-account` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-10
+
+### Added
+
+- A login page can sign in with something else than the e-mail (a student number, for one): override
+  `identifierReady()`, `emailForSignIn()` and `identifierMissingMessage()`. The password works with it too.
+
+### Fixed
+
+- "Sign in with a code" sends the code to the account's e-mail, not to what was typed in the field.
+- When the e-mail with the code fails, the login page says the code could not be sent and the error goes to
+  the log. Before, the mail server's own message was shown to the visitor. The reasons a code is refused are
+  now a `LoginCodeException`.
+
 ## [1.1.0] - 2026-12-10
 
 ### Added

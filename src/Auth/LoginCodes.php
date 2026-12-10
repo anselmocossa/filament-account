@@ -7,7 +7,6 @@ use Filament\Account\Models\LoginCode;
 use Filament\Account\Notifications\LoginCodeNotification;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
-use RuntimeException;
 
 /**
  * Sends and checks the codes of "Sign in with a code". It never creates an
@@ -41,7 +40,7 @@ class LoginCodes
     /**
      * Sends a new code to the e-mail; the codes not used before stop working.
      *
-     * @throws RuntimeException when the last code went out too recently
+     * @throws LoginCodeException when the last code went out too recently
      */
     public static function send(string $email, ?string $ip = null, ?string $userAgent = null): string
     {
@@ -49,7 +48,7 @@ class LoginCodes
         $wait = static::secondsToWait($email);
 
         if ($wait > 0) {
-            throw new RuntimeException(__('filament-account::login.code.wait', ['seconds' => $wait]));
+            throw new LoginCodeException(__('filament-account::login.code.wait', ['seconds' => $wait]));
         }
 
         $code = (string) random_int(100000, 999999);
@@ -80,7 +79,7 @@ class LoginCodes
     /**
      * Uses up the code when it is right.
      *
-     * @throws RuntimeException with the reason, ready to show
+     * @throws LoginCodeException with the reason, ready to show
      */
     public static function confirm(string $email, string $code): void
     {
@@ -94,21 +93,21 @@ class LoginCodes
             ->first();
 
         if ($loginCode === null) {
-            throw new RuntimeException(__('filament-account::login.code.none'));
+            throw new LoginCodeException(__('filament-account::login.code.none'));
         }
 
         if ($loginCode->isExpired()) {
-            throw new RuntimeException(__('filament-account::login.code.expired'));
+            throw new LoginCodeException(__('filament-account::login.code.expired'));
         }
 
         if ($loginCode->attempts >= static::attempts()) {
-            throw new RuntimeException(__('filament-account::login.code.no_attempts_left'));
+            throw new LoginCodeException(__('filament-account::login.code.no_attempts_left'));
         }
 
         if (strlen($code) !== 6 || ! $loginCode->matches($code)) {
             $loginCode->increment('attempts');
 
-            throw new RuntimeException(__('filament-account::login.code.wrong'));
+            throw new LoginCodeException(__('filament-account::login.code.wrong'));
         }
 
         $loginCode->forceFill(['consumed_at' => now()])->save();

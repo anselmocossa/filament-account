@@ -11,6 +11,7 @@ use Filament\Account\Models\Contact;
 use Filament\Account\Models\LoginCode;
 use Filament\Account\Models\TrustedDevice;
 use Filament\Account\Notifications\LoginCodeNotification;
+use Filament\Account\Tests\Support\NumberLogin;
 use Filament\Account\Tests\Support\SentMessages;
 use Filament\Account\Tests\Support\TestUser;
 use Filament\Actions\Testing\TestAction;
@@ -205,6 +206,24 @@ it('keeps no code when the e-mail fails, so the person can ask again', function 
         ->and(LoginCodes::secondsToWait('celia@ted.co.mz'))->toBe(0);
 });
 
+it('does not show the mail server\'s error on the login page', function () {
+    Notification::swap(new class
+    {
+        public function send(mixed ...$arguments): never
+        {
+            throw new RuntimeException('Connection to smtp.internal.example:587 refused.');
+        }
+    });
+
+    Livewire::test(Login::class)
+        ->set('data.email', 'celia@ted.co.mz')
+        ->call('requestCode')
+        ->assertSet('codeRequested', false)
+        ->assertNotified(__('filament-account::login.code.not_sent'));
+
+    expect(LoginCode::query()->count())->toBe(0);
+});
+
 it('refuses a wrong code and counts the attempts', function () {
     $component = Livewire::test(Login::class)
         ->set('data.email', 'celia@ted.co.mz')
@@ -254,6 +273,45 @@ it('takes the minutes, the wait and the attempts from the plugin', function () {
     expect(LoginCodes::minutes())->toBe(15)
         ->and(LoginCodes::resendSeconds())->toBe(30)
         ->and(LoginCodes::attempts())->toBe(3);
+});
+
+// Something else than an e-mail -------------------------------------------------------
+
+it('sends the code to the account\'s e-mail when a subclass takes a number', function () {
+    $number = 'M-'.$this->user->getKey();
+
+    $component = Livewire::test(NumberLogin::class)
+        ->set('data.email', $number)
+        ->call('requestCode')
+        ->assertSet('codeRequested', true);
+
+    Notification::assertSentOnDemand(LoginCodeNotification::class, fn ($notification, $channels, $notifiable): bool => $notifiable->routes['mail'] === 'celia@ted.co.mz');
+    expect(LoginCode::query()->sole()->email)->toBe('celia@ted.co.mz');
+
+    $component->set('data.code', loginCodeSent())->call('signInWithCode');
+
+    expect(auth()->id())->toBe($this->user->getKey());
+});
+
+it('signs in with the password and a number when a subclass takes one', function () {
+    Livewire::test(NumberLogin::class)
+        ->set('data.email', 'M-'.$this->user->getKey())
+        ->call('authenticate')
+        ->assertSet('passwordRequested', true)
+        ->set('data.password', 'segredo-da-celia')
+        ->call('authenticate')
+        ->assertHasNoErrors();
+
+    expect(auth()->id())->toBe($this->user->getKey());
+});
+
+it('warns with the subclass\'s message before the identifier', function () {
+    Livewire::test(NumberLogin::class)
+        ->set('data.email', 'celia')
+        ->call('requestCode')
+        ->assertNotified('Type the e-mail or the member number.');
+
+    Notification::assertNothingSent();
 });
 
 // The code replaces the password, never the second step ---------------------------

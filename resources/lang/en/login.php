@@ -20,6 +20,7 @@ return [
         'expired' => 'The code expired. Ask for another one.',
         'no_attempts_left' => 'You used up the attempts. Ask for another code.',
         'wrong' => 'The code is not right.',
+        'not_sent' => 'The code could not be sent. Try again in a moment.',
     ],
 
     'mail' => [

@@ -4,6 +4,7 @@ namespace Filament\Account\Auth\Pages;
 
 use Filament\Account\Account;
 use Filament\Account\Auth\Concerns\TrustsDevices;
+use Filament\Account\Auth\LoginCodeException;
 use Filament\Account\Auth\LoginCodes;
 use Filament\Account\Auth\TrustedDevices;
 use Filament\Actions\Action;
@@ -27,7 +28,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 use Livewire\Attributes\Locked;
-use RuntimeException;
+use SensitiveParameter;
+use Throwable;
 
 /**
  * Filament's login with trusted devices and, when the plugin turns them on:
@@ -129,7 +131,7 @@ class Login extends BaseLogin
             ->hint(new HtmlString($resend))
             ->helperText(__('filament-account::login.code.helper', ['minutes' => LoginCodes::minutes()]))
             ->dehydrated(false)
-            ->visible(fn (): bool => $this->codeRequested && static::isEmail($this->emailFromForm()));
+            ->visible(fn (): bool => $this->codeRequested && $this->identifierReady($this->emailFromForm()));
     }
 
     /**
@@ -146,19 +148,19 @@ class Login extends BaseLogin
                 ->visible(fn (): bool => ! $this->codeRequested),
             Action::make('confirmCode')
                 ->label(__('filament-account::login.actions.confirm_code'))
-                ->visible(fn (): bool => $this->codeRequested && static::isEmail($this->emailFromForm()))
+                ->visible(fn (): bool => $this->codeRequested && $this->identifierReady($this->emailFromForm()))
                 ->action(fn () => $this->signInWithCode()),
             Action::make('requestCode')
                 ->label(__('filament-account::login.actions.sign_in_with_code'))
                 ->color('gray')
                 ->outlined()
-                ->visible(fn (): bool => ! $this->codeRequested && static::isEmail($this->emailFromForm()))
+                ->visible(fn (): bool => ! $this->codeRequested && $this->identifierReady($this->emailFromForm()))
                 ->action(fn () => $this->requestCode()),
             Action::make('usePassword')
                 ->label(__('filament-account::login.actions.use_password'))
                 ->color('gray')
                 ->outlined()
-                ->visible(fn (): bool => $this->codeRequested && static::isEmail($this->emailFromForm()))
+                ->visible(fn (): bool => $this->codeRequested && $this->identifierReady($this->emailFromForm()))
                 ->action(fn () => $this->usePassword()),
         ];
     }
@@ -179,8 +181,8 @@ class Login extends BaseLogin
         }
 
         if (static::emailFirst() && ! $this->passwordRequested) {
-            if (! static::isEmail($this->emailFromForm())) {
-                Notification::make()->title(__('filament-account::login.email_first'))->warning()->send();
+            if (! $this->identifierReady($this->emailFromForm())) {
+                Notification::make()->title($this->identifierMissingMessage())->warning()->send();
 
                 return null;
             }
@@ -194,6 +196,30 @@ class Login extends BaseLogin
     }
 
     /**
+     * Something else than an e-mail (see emailForSignIn()) signs in with the
+     * account's e-mail.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    protected function getCredentialsFromFormData(#[SensitiveParameter] array $data): array
+    {
+        $credentials = parent::getCredentialsFromFormData($data);
+        $typed = is_string($credentials['email'] ?? null) ? $credentials['email'] : '';
+
+        // The e-mail as the account keeps it: the database may compare in case.
+        if (! static::isEmail($typed)) {
+            $user = $this->userWhoMaySignIn($typed);
+
+            if ($user !== null) {
+                $credentials['email'] = (string) $user->getAttribute('email');
+            }
+        }
+
+        return $credentials;
+    }
+
+    /**
      * Sends a code when the account may sign in here. The answer is the same
      * either way, so the page does not tell who has an account.
      */
@@ -203,19 +229,28 @@ class Login extends BaseLogin
             return;
         }
 
-        $email = $this->emailFromForm();
+        $typed = $this->emailFromForm();
 
-        if (! static::isEmail($email)) {
-            Notification::make()->title(__('filament-account::login.email_first'))->warning()->send();
+        if (! $this->identifierReady($typed)) {
+            Notification::make()->title($this->identifierMissingMessage())->warning()->send();
 
             return;
         }
 
-        if ($this->userWhoMaySignIn($email) !== null) {
+        $user = $this->userWhoMaySignIn($typed);
+
+        // The code goes to the account's e-mail, whatever was typed.
+        if ($user !== null) {
             try {
-                LoginCodes::send($email, request()->ip(), request()->userAgent());
-            } catch (RuntimeException $exception) {
+                LoginCodes::send((string) $user->getAttribute('email'), request()->ip(), request()->userAgent());
+            } catch (LoginCodeException $exception) {
                 Notification::make()->title($exception->getMessage())->warning()->send();
+
+                return;
+            } catch (Throwable $exception) {
+                // The mail server's words stay in the log, not on the page.
+                report($exception);
+                Notification::make()->title(__('filament-account::login.code.not_sent'))->danger()->send();
 
                 return;
             }
@@ -232,17 +267,17 @@ class Login extends BaseLogin
             return;
         }
 
-        $email = $this->emailFromForm();
+        $typed = $this->emailFromForm();
 
         try {
-            LoginCodes::confirm($email, (string) data_get($this->form->getRawState(), 'code', ''));
-        } catch (RuntimeException $exception) {
+            LoginCodes::confirm($this->emailForSignIn($typed), (string) data_get($this->form->getRawState(), 'code', ''));
+        } catch (LoginCodeException $exception) {
             Notification::make()->title($exception->getMessage())->danger()->send();
 
             return;
         }
 
-        $user = $this->userWhoMaySignIn($email);
+        $user = $this->userWhoMaySignIn($typed);
 
         if ($user === null) {
             Notification::make()->title(__('filament-account::login.no_account'))->danger()->send();
@@ -402,13 +437,14 @@ class Login extends BaseLogin
     // Helpers ----------------------------------------------------------------------
 
     /**
-     * The account with this e-mail (in any case) that may open this panel.
+     * The account that may open this panel for what was typed in the e-mail
+     * field: the e-mail in any case, or what emailForSignIn() makes of it.
      */
-    protected function userWhoMaySignIn(string $email): ?Model
+    protected function userWhoMaySignIn(string $typed): ?Model
     {
-        $email = mb_strtolower(trim($email));
+        $email = $this->emailForSignIn($typed);
 
-        if (! static::isEmail($email)) {
+        if ($email === '') {
             return null;
         }
 
@@ -440,7 +476,37 @@ class Login extends BaseLogin
             return false;
         }
 
-        return ! static::emailFirst() || ($this->passwordRequested && static::isEmail($email));
+        return ! static::emailFirst() || ($this->passwordRequested && $this->identifierReady($email));
+    }
+
+    /**
+     * Whether what was typed in the e-mail field is enough to go on. Override
+     * it, with emailForSignIn(), to accept something else than an e-mail, such
+     * as a student number.
+     */
+    protected function identifierReady(mixed $typed): bool
+    {
+        return static::isEmail($typed);
+    }
+
+    /**
+     * The e-mail of the account, in lower case, from what was typed; an empty
+     * string when there is none. The codes are kept under this e-mail.
+     */
+    protected function emailForSignIn(string $typed): string
+    {
+        $typed = trim($typed);
+
+        return static::isEmail($typed) ? mb_strtolower($typed) : '';
+    }
+
+    /**
+     * The warning when "Sign in" or "Sign in with a code" is pressed before
+     * the e-mail.
+     */
+    protected function identifierMissingMessage(): string
+    {
+        return __('filament-account::login.email_first');
     }
 
     protected function emailFromForm(): string

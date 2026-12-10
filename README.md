@@ -131,6 +131,29 @@ class Login extends AccountLogin
 A login page that has to extend another class can add the `Filament\Account\Auth\Concerns\TrustsDevices` trait
 instead: it gets the trusted devices, not the sign-in options.
 
+To sign in with something else than the e-mail, such as a student number, override three methods and give the
+field your own `getEmailFormComponent()` without the e-mail rule. The code always goes to the account's e-mail, and
+the password works with the number too.
+
+```php
+protected function identifierReady(mixed $typed): bool
+{
+    return parent::identifierReady($typed) || $this->looksLikeStudentNumber($typed);
+}
+
+protected function emailForSignIn(string $typed): string
+{
+    return $this->looksLikeStudentNumber($typed)
+        ? mb_strtolower((string) Student::firstWhere('number', $typed)?->user?->email)
+        : parent::emailForSignIn($typed);
+}
+
+protected function identifierMissingMessage(): string
+{
+    return 'Type the e-mail or the student number.';
+}
+```
+
 ### Sign-in
 
 Three options change the login page. They are off by default: a panel that does not call them keeps Filament's
